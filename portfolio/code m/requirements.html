@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admission Requirements | FOUNTAIN UNIVERSITY</title>
+  <style>
+    :root {
+      --primary: #2fae2f;
+      --secondary: #18f352;
+      --dark: #0dbd13;
+      --light: #f7f9fc;
+      --text: #334155;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: linear-gradient(135deg, #eef4ff 0%, #ffffff 100%);
+      line-height: 1.6;
+      animation: fadeIn 0.9s ease both;
+    }
+
+    .container {
+      width: min(1100px, 90%);
+      margin: auto;
+    }
+
+    header {
+      background: linear-gradient(90deg, var(--primary), #2b6df0);
+      color: white;
+      padding: 1rem 0;
+      animation: fadeInDown 0.8s ease both;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      opacity: 0;
+      animation: fadeIn 0.9s ease 0.2s both;
+    }
+
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      margin-left: 1rem;
+    }
+
+    .hero {
+      padding: 4rem 0 2rem;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(24px);
+      animation: riseUp 0.9s ease 0.25s both;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      color: var(--dark);
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      max-width: 700px;
+      margin: 0 auto 1.5rem;
+    }
+
+    .requirements-section {
+      margin-top: 1rem;
+      background: white;
+      border-radius: 18px;
+      padding: 1.4rem;
+      box-shadow: 0 15px 35px rgba(15, 23, 42, 0.08);
+      opacity: 0;
+      transform: translateY(24px);
+      animation: riseUp 0.9s ease 0.35s both;
+    }
+
+    .requirements-section h2 {
+      margin-bottom: 1rem;
+      color: var(--primary);
+    }
+
+    .requirements-form {
+      display: grid;
+      gap: 0.8rem;
+      margin-top: 0.8rem;
+    }
+
+    .requirements-form input,
+    .requirements-form textarea,
+    .requirements-form select {
+      width: 100%;
+      padding: 0.8rem;
+      border: 1px solid #dbe4f0;
+      border-radius: 10px;
+      font: inherit;
+    }
+
+    .requirements-form textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    .requirements-form input[type="file"] {
+      padding: 0.75rem;
+      border: 1px dashed #7dd3fc;
+      border-radius: 10px;
+      background: #f8fbff;
+      color: #334155;
+      cursor: pointer;
+    }
+
+    .requirements-form input[type="file"]::file-selector-button {
+      background: linear-gradient(90deg, var(--primary), #1d4ed8);
+      color: white;
+      border: none;
+      border-radius: 999px;
+      padding: 0.7rem 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-right: 0.7rem;
+    }
+
+    .submit-btn {
+      background: linear-gradient(90deg, var(--primary), #1d4ed8);
+      color: white;
+      padding: 0.9rem 1.2rem;
+      border-radius: 999px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.15);
+    }
+
+    .form-message {
+      margin-top: 0.8rem;
+      padding: 0.85rem 1rem;
+      border-radius: 12px;
+      background: #e0f2fe;
+      color: #0b3d91;
+      display: none;
+    }
+
+    .form-message.error {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    footer {
+      background: var(--dark);
+      color: #dbeafe;
+      text-align: center;
+      padding: 1.2rem 0;
+      margin-top: 2rem;
+      opacity: 0;
+      transform: translateY(16px);
+      animation: riseUp 0.8s ease 0.7s both;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes riseUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 700px) {
+      nav { flex-direction: column; gap: 0.4rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <div class="brand">FOUNTAIN UNIVERSITY</div>
+        <div>
+          <a href="LEARNING.html">Home</a>
+          <a href="conti.html">Admission</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Complete Your Admission Requirements</h1>
+      <p>Upload the required documents and submit your details to finish the admission process.</p>
+
+      <div class="requirements-section">
+        <h2>Admission Requirements Form</h2>
+        <form class="requirements-form" id="admissionForm" method="post" enctype="multipart/form-data" onsubmit="event.preventDefault(); handleAdmissionSubmit(this);">
+          <label for="fullName">Full Name</label>
+          <input type="text" id="fullName" name="fullName" placeholder="Full Name" pattern="[A-Za-z\s]+" title="Name should contain only letters and spaces" required />
+
+          <label for="emailAddress">Email Address</label>
+          <input type="email" id="emailAddress" name="emailAddress" placeholder="Email Address" required />
+
+          <label for="phoneNumber">Phone Number</label>
+          <input type="text" id="phoneNumber" name="phoneNumber" placeholder="Phone Number" inputmode="numeric" pattern="[0-9]+" title="Phone number should contain only numbers" required />
+
+          <label for="program">Program</label>
+          <select id="program" name="program" required>
+            <option value="">Select Program</option>
+            <option>Computer Science</option>
+            <option>Software Engineering</option>
+            <option>Information Technology</option>
+            <option>Business Administration</option>
+            <option>Accounting</option>
+            <option>Economics</option>
+            <option>Mass Communication</option>
+            <option>Public Administration</option>
+            <option>Law</option>
+            <option>Political Science</option>
+            <option>English Language</option>
+            <option>Biology</option>
+            <option>Chemistry</option>
+            <option>Physics</option>
+            <option>Mathematics</option>
+            <option>Microbiology</option>
+            <option>Nursing</option>
+            <option>Medicine and Surgery</option>
+            <option>Pharmacy</option>
+            <option>Education</option>
+            <option>Engineering</option>
+            <option>Architecture</option>
+          </select>
+
+          <p>Upload PDF documents only. Maximum size is 2MB each.</p>
+          <label for="olevelUpload">Upload O'Level Result (PDF)</label>
+          <input id="olevelUpload" name="olevelUpload" type="file" accept=".pdf" required />
+
+          <label for="jambUpload">Upload JAMB Result (PDF)</label>
+          <input id="jambUpload" name="jambUpload" type="file" accept=".pdf" required />
+
+          <button class="submit-btn" type="submit">Submit Requirements</button>
+          <div id="formMessage" class="form-message" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© 2026 FOUNTAIN UNIVERSITY. All rights reserved.</div>
+  </footer>
+
+  <script>
+    function showFormMessage(message, isError = false) {
+      const box = document.getElementById('formMessage');
+      box.textContent = message;
+      box.className = `form-message${isError ? ' error' : ''}`;
+      box.style.display = 'block';
+    }
+
+    function validateRequirementsForm(form) {
+      const name = document.getElementById('fullName').value.trim();
+      const email = document.getElementById('emailAddress').value.trim();
+      const phone = document.getElementById('phoneNumber').value.trim();
+      const program = document.getElementById('program').value.trim();
+      const olevel = document.getElementById('olevelUpload').files[0];
+      const jamb = document.getElementById('jambUpload').files[0];
+      const maxSize = 2 * 1024 * 1024;
+
+      if (!/^[A-Za-z\s]+$/.test(name)) {
+        showFormMessage('Name should contain only letters and spaces.', true);
+        return false;
+      }
+
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showFormMessage('Please enter a valid email address.', true);
+        return false;
+      }
+
+      if (!/^[0-9]+$/.test(phone)) {
+        showFormMessage('Phone number should contain only integers.', true);
+        return false;
+      }
+
+      if (!program) {
+        showFormMessage('Please select a program.', true);
+        return false;
+      }
+
+      if (!olevel || olevel.type !== 'application/pdf') {
+        showFormMessage('O\'Level result must be a PDF file.', true);
+        return false;
+      }
+
+      if (!jamb || jamb.type !== 'application/pdf') {
+        showFormMessage('JAMB result must be a PDF file.', true);
+        return false;
+      }
+
+      if (olevel.size > maxSize || jamb.size > maxSize) {
+        showFormMessage('Each uploaded file must be 2MB or smaller.', true);
+        return false;
+      }
+
+      return true;
+    }
+
+    async function handleAdmissionSubmit(form) {
+      if (!validateRequirementsForm(form)) {
+        return;
+      }
+
+      showFormMessage('Submitting your admission details...');
+
+      try {
+        const formData = new FormData(form);
+        const response = await fetch('/submit-admission', {
+          method: 'POST',
+          body: formData
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+          throw new Error(result.error || 'Submission failed.');
+        }
+
+        showFormMessage(result.message || 'Your admission requirements have been received. Our admissions team will contact you soon.');
+        form.reset();
+      } catch (error) {
+        showFormMessage(error.message || 'Submission failed. Please try again.', true);
+      }
+    }
+  </script>
+</body>
+</html>

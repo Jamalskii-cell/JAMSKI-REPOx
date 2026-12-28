@@ -1,0 +1,19 @@
+[
+  {
+    "fullName": "jamal",
+    "emailAddress": "jamskii@gmail.com",
+    "phoneNumber": "09153898121",
+    "program": "English Language",
+    "olevelFile": "AKALA_JAMALUDEEN_GNS_102_ASSIGNMENT.pdf",
+    "jambFile": "AKALA_JAMALUDEEN_GNS_102_ASSIGNMENT.pdf"
+  },
+  {
+    "fullName": "akala",
+    "emailAddress": "akalaadedoyin1@gmail.com",
+    "phoneNumber": "09153898121",
+    "program": "Computer Science",
+    "olevelFile": "akala_olevel_imm5710e.pdf",
+    "jambFile": "akala_jamb_imm5710e.pdf",
+    "emailSent": false
+  }
+]

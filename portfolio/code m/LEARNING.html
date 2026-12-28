@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FOUNTAIN UNIVERSITY</title>
+  <style>
+    :root {
+      --primary: #2fae2f;
+      --secondary: #18f352;
+      --dark: #0dbd13;
+      --light: #f7f9fc;
+      --text: #334155;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: linear-gradient(135deg, #eef4ff 0%, #ffffff 100%);
+      line-height: 1.6;
+      animation: fadeIn 0.9s ease both;
+    }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: auto;
+    }
+
+    header {
+      background: linear-gradient(90deg, var(--primary), #2b6df0);
+      color: white;
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      animation: fadeInDown 0.75s ease both;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      opacity: 0;
+      animation: fadeIn 0.85s ease 0.2s both;
+    }
+
+    .brand {
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 1.2rem;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .hero {
+      padding: 5rem 0;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .hero > div,
+    .hero-card,
+    .card,
+    .stat,
+    .contact > div,
+    form {
+      opacity: 0;
+      transform: translateY(24px);
+      animation: riseUp 0.9s ease both;
+    }
+
+    .hero > div { animation-delay: 0.3s; }
+    .hero-card { animation-delay: 0.5s; }
+    .cards .card { animation-delay: 0.45s; }
+    .stats .stat { animation-delay: 0.55s; }
+    .contact > div { animation-delay: 0.5s; }
+    form { animation-delay: 0.7s; }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      color: var(--dark);
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .buttons a {
+      display: inline-block;
+      padding: 0.8rem 1.2rem;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 600;
+      margin-right: 0.8rem;
+      margin-bottom: 0.6rem;
+      opacity: 0;
+      animation: fadeIn 1s ease 0.8s both;
+    }
+
+    .btn-primary { background: var(--secondary); color: white; }
+    .btn-secondary { background: white; color: var(--primary); border: 1px solid #dbeafe; }
+
+    .hero-card {
+      background: white;
+      border-radius: 20px;
+      padding: 1.5rem;
+      box-shadow: 0 20px 45px rgba(23, 70, 162, 0.12);
+    }
+
+    .hero-card h3 { margin-bottom: 0.8rem; color: var(--dark); }
+    .hero-card ul { padding-left: 1.1rem; }
+
+    section { padding: 3rem 0; }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .section-title h2 {
+      color: var(--dark);
+      margin-bottom: 0.4rem;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+    }
+
+    .card {
+      background: white;
+      padding: 1.3rem;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.07);
+    }
+
+    .card h3 { color: var(--primary); margin-bottom: 0.4rem; }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .stat {
+      text-align: center;
+      background: #f8fbff;
+      padding: 1rem;
+      border-radius: 12px;
+    }
+
+    .stat strong { font-size: 1.4rem; color: var(--primary); display: block; }
+
+    .contact {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 1.2rem;
+      align-items: start;
+    }
+
+    form {
+      display: grid;
+      gap: 0.8rem;
+      background: white;
+      padding: 1.2rem;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.07);
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 0.8rem;
+      border: 1px solid #dbe4f0;
+      border-radius: 10px;
+      font: inherit;
+    }
+
+    button {
+      border: none;
+      background: var(--primary);
+      color: white;
+      padding: 0.8rem 1rem;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    footer {
+      background: var(--dark);
+      color: #dbeafe;
+      text-align: center;
+      padding: 1.3rem 0;
+      margin-top: 1rem;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes riseUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 800px) {
+      .hero, .contact { grid-template-columns: 1fr; }
+      .cards, .stats { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 560px) {
+      nav { flex-direction: column; gap: 0.6rem; }
+      .cards, .stats { grid-template-columns: 1fr; }
+      .hero { padding: 3rem 0 2rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <div class="brand"></div>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#programs">Programs</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <h1>Learning with care, confidence, and creativity.</h1>
+        <p>FOUNTAIN UNIVERSITY inspires students to grow academically, socially, and emotionally in a safe and modern environment.</p>
+        <div class="buttons">
+          <a class="btn-primary" href="conti.html">Enroll Today</a>
+          <a class="btn-secondary" href="#programs">Explore Programs</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><strong>25+</strong><span>Years of Excellence</span></div>
+          <div class="stat"><strong>6,000</strong><span>Happy Students</span></div>
+          <div class="stat"><strong>95%</strong><span>Academic Success</span></div>
+          <div class="stat"><strong>60+</strong><span>Qualified Lecturers</span></div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <h3>Why FOUNTAIN UNIVERSITY is the Best Choice for You</h3>
+        <ul>
+          <li>Experienced lecturers and moderate class sizes</li>
+          <li>Strong focus on science, arts, and sports</li>
+          <li>Safe campus with modern learning spaces</li>
+          <li>Comprehensive support for every student</li>
+          <li>Safe hostels for students</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="section-title">
+        <h2>About Our School</h2>
+        <p>We create a supportive learning environment where every child can shine.</p>
+      </div>
+      <div class="cards">
+        <div class="card">
+          <h3>Mission</h3>
+          <p>To nurture confident learners who are curious, kind, and ready for the future.</p>
+        </div>
+        <div class="card">
+          <h3>Vision</h3>
+          <p>To become a leading school known for excellence in education and character building.</p>
+        </div>
+        <div class="card">
+          <h3>Values</h3>
+          <p>Respect, responsibility, creativity, and community drive every part of school life.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="programs">
+      <div class="section-title">
+        <h2>Popular Programs</h2>
+        <p>We offer balanced programs for academic growth and personal development.</p>
+      </div>
+      <div class="cards">
+        <div class="card">
+          <h3>Academic Excellence</h3>
+          <p>Strong foundation in mathematics, language, science, and technology.</p>
+        </div>
+        <div class="card">
+          <h3>Creative Arts</h3>
+          <p>Music, drama, arts, and design that help students express themselves confidently.</p>
+        </div>
+        <div class="card">
+          <h3>Sports & Wellness</h3>
+          <p>Physical education, team sports, and wellness activities for healthy growth.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <div>
+        <div class="section-title" style="text-align:left; margin-bottom:1rem;">
+          <h2>Contact Us</h2>
+          <p>Visit us or send a message to learn more about admissions.</p>
+        </div>
+        <p><strong>Address:</strong> OSUN OSOGBO, OSUN STATE</p>
+        <p><strong>Phone:</strong> +234 915 5167 204</p>
+        <p><strong>Email:</strong> admissions@fountainuniversity.edu</p>
+      </div>
+      <form action="conti.html" onsubmit="return validateAdmissionForm(this);">
+        <input type="text" id="studentName" placeholder="Your Name" pattern="[A-Za-z\s]+" title="Name should contain only letters and spaces" required />
+        <input type="email" id="studentEmail" placeholder="Your Email" required />
+        <button type="submit">Continue</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© 2026 FOUNTAIN UNIVERSITY. All rights reserved.</div>
+  </footer>
+
+  <script>
+    function validateAdmissionForm(form) {
+      const name = form.querySelector('#studentName').value.trim();
+      const email = form.querySelector('#studentEmail').value.trim();
+
+      if (!/^[A-Za-z\s]+$/.test(name)) {
+        alert('Please enter your name using letters only.');
+        return false;
+      }
+
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        alert('Please enter a valid email address.');
+        return false;
+      }
+
+      return true;
+    }
+  </script>
+</body>
+</html>
